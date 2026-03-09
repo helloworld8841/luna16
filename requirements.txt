@@ -1,0 +1,29 @@
+# LUNA16肺结节检测项目依赖
+
+# 数据处理
+numpy>=1.21.0
+pandas>=1.3.0
+scipy>=1.7.0
+scikit-image>=0.18.0
+SimpleITK>=2.1.0
+
+# 深度学习框架
+tensorflow>=2.8.0
+torch>=1.10.0
+torchvision>=0.11.0
+
+# 可视化
+matplotlib>=3.4.0
+seaborn>=0.11.0
+
+# 评估指标
+scikit-learn>=1.0.0
+
+# 进度条
+tqdm>=4.62.0
+
+# TensorBoard
+tensorboard>=2.8.0
+
+# 其他工具
+Pillow>=8.3.0

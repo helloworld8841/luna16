@@ -1,0 +1,9 @@
+__pycache__/
+logs/
+outputs/
+data/LUNA16
+data/processed
+.DS_Store
+*.docx
+~$*
+.venv/

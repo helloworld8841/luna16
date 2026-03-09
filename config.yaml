@@ -1,0 +1,148 @@
+# LUNA16肺结节检测项目配置文件
+
+# 项目基本信息
+project:
+  name: "LUNA16肺结节检测"
+  version: "1.0.0"
+  author: "您的姓名"
+  description: "基于深度学习的肺部CT图像肺结节检测系统"
+
+# 数据路径配置
+paths:
+  # 原始数据路径 (使用全部数据subset0-9)
+  raw_data: "./data/LUNA16"
+  # 标注文件路径
+  annotations: "./data/LUNA16/annotations.csv"
+  candidates: "./data/LUNA16/candidates.csv"
+  # 预处理后的数据路径
+  processed_data: "./data/processed"
+  # 模型保存路径
+  models: "./models"
+  # 日志路径
+  logs: "./logs"
+  # 输出结果路径
+  outputs: "./outputs"
+  # 可视化结果路径
+  visualizations: "./visualizations"
+
+# 数据预处理配置
+preprocessing:
+  # 图像归一化参数
+  hu_min: -1000
+  hu_max: 400
+  # 目标体素间距 (mm)
+  target_spacing: [1.0, 1.0, 1.0]
+  # Patch大小
+  patch_size: 64
+  # Patch步长
+  stride: 32
+  # 是否填充肺部结构
+  fill_lung_structures: true
+  # 数据增强
+  augmentation:
+    enabled: true
+    rotation_range: 15        # 增加旋转范围
+    flip_horizontal: true
+    flip_vertical: true
+    flip_depth: true          # 添加深度翻转
+    zoom_range: 0.1           # 添加缩放
+    shift_range: 0.1          # 添加平移
+    brightness_range: 0.1     # 添加亮度调整
+
+# 模型配置
+model:
+  # 输入形状 (D, H, W, C)
+  input_shape: [64, 64, 64, 1]
+  # 类别数 (1为二分类)
+  num_classes: 1
+  # 模型类型: cnn, unet, resnet, densenet
+  architecture: "cnn"
+  # 模型宽度（基础通道数）
+  base_filters: 32
+  # Dropout率
+  dropout_rate: 0.7
+
+# 训练配置
+training:
+  # 批次大小 - 增大以减少梯度噪声
+  batch_size: 16
+  # 训练轮数
+  epochs: 20
+  # 学习率 - 降低以稳定训练
+  learning_rate: 0.0001
+  # 学习率衰减
+  lr_decay: 0.5
+  # 学习率衰减 patience
+  lr_patience: 5
+  # 优化器: adam, sgd, rmsprop
+  optimizer: "adam"
+  # 损失函数: binary_crossentropy, dice_loss, focal_loss
+  loss_function: "binary_crossentropy"
+  # 早停 patience
+  early_stopping_patience: 15
+  # 验证集比例
+  validation_split: 0.2
+  # 测试集比例
+  test_split: 0.1
+  # 是否使用混合精度
+  mixed_precision: false
+  # 是否使用数据并行
+  data_parallel: false
+
+# 评估配置
+evaluation:
+  # 评估指标
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1_score
+    - auc
+    - sensitivity
+    - specificity
+  # 是否绘制ROC曲线
+  plot_roc: true
+  # 是否绘制PR曲线
+  plot_pr: true
+  # 是否绘制混淆矩阵
+  plot_confusion_matrix: true
+
+# 可视化配置
+visualization:
+  # 图像大小
+  figure_size: [12, 8]
+  # DPI
+  dpi: 300
+  # 颜色映射
+  colormap: "gray"
+  # 是否保存图像
+  save_figures: true
+  # 图像格式
+  figure_format: "png"
+
+# 硬件配置
+hardware:
+  # 是否使用GPU
+  use_gpu: true
+  # GPU设备ID
+  gpu_id: 0
+  # 是否使用多GPU
+  multi_gpu: false
+  # 线程数
+  num_workers: 4
+
+# 日志配置
+logging:
+  # 日志级别: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+  # 是否保存日志文件
+  save_to_file: true
+  # 日志文件格式
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# 框架选择
+framework:
+  # 可选: keras, tensorflow, pytorch
+  default: "pytorch"
+  # 是否启用所有框架对比
+  compare_all: false
